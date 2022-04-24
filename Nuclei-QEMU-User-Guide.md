@@ -23,8 +23,7 @@ NUCLEI QEMU是基于开源项目QEMU，添加NUCLEI处理器的支持。可以�
 
 NUCLEI QEMU已经支持当前nuclei大多数的处理器型号，并会持续更新，支持更多的最新处理器的型号。下面展示了支持的CPU型号的情况。
 
-![qemu_support](uploads/a533aa7b705a35e0f5cfffbb16947613/qemu_support.png)
-
+![qemu_support](https://user-images.githubusercontent.com/57786250/164968387-e9ffc98c-067b-4a1c-89c3-df8a31e4b97a.png)
 
 在qemu中，主要支持两种不同的机器模型，分别是nuclei_n和nuclei_u。
 
@@ -71,7 +70,7 @@ qemu-system-riscv32 -M nuclei_n,download=ddr -cpu nuclei-n307 -kernel nuclei-sdk
 
 NUCLEI QEMU支持nuclei不同类型的CORE，下面列出一些对应关系。
 
-![qemu_map_0917](uploads/c377d0169ac9a97e4e3dd971dd67fdc9/qemu_map_0917.png)
+![qemu_map_0917](https://user-images.githubusercontent.com/57786250/164968402-05869679-96f2-4d2c-a2d0-fcb694462432.png)
 
 图片展示了qemu对应的机器类型与CORE的关系。
 
@@ -231,7 +230,7 @@ qemu-system-riscv64  -M nuclei_u  -nographic -m 256M -icount shift=0 -bios work/
 
 Linux程序可正常运行。
 
-![linux_run](uploads/3e1fe76605e6a03b6c0ff918d9188c39/linux_run.png)
+![linux_run](https://user-images.githubusercontent.com/57786250/164968420-d0a57ce2-84b7-4aa9-b5ea-c809e0e38e2e.png)
 
 用户名：root
 
@@ -269,7 +268,7 @@ target remote localhost:1234
 
 可以打开gdb调试界面
 
-![gdb](uploads/16119bffd24fa8e9936277b6b186fc00/gdb.png)
+![gdb](https://user-images.githubusercontent.com/57786250/164968435-bacc3ebe-b39f-4454-8c02-44c2f16a981b.png)
 
 通过输入`b main`表示将main函数处打断点。
 
