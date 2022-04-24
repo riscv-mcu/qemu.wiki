@@ -37,6 +37,7 @@ nuclei_u则主要针对于运行Linux情况下时的情况，所以nuclei_u主�
 qemu-system-riscv32 -M nuclei_n,download=ddr -cpu nuclei-n307 -kernel nuclei-sdk/application/baremetal/helloworld/helloworld.elf -serial stdio -nodefaults -nographic
 ```
 
+
 **qemu主程序：**
 
 `qemu-system-riscv32`与`qemu-system-riscv64`两个可以执行的程序。
@@ -73,6 +74,7 @@ NUCLEI QEMU支持nuclei不同类型的CORE，下面列出一些对应关系。
 ![qemu_map_0917](https://user-images.githubusercontent.com/57786250/164968402-05869679-96f2-4d2c-a2d0-fcb694462432.png)
 
 图片展示了qemu对应的机器类型与CORE的关系。
+> 注意：gd32vf103v_eval与gd32vf103v_rvstar可以不用指定download与-cpu,实例:`qemu-system-riscv32 -M gd32vf103v_rvstar -kernel nuclei-sdk/application/baremetal/helloworld/helloworld.elf -serial stdio -nodefaults -nographic`
 
 **扩展指令：**
 
