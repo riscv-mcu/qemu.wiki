@@ -102,18 +102,24 @@ nuclei qemu可以通过下面的渠道获取
 
 在windows上编译nuclei sdk的文档可以参考:[Nuclei SDK:Quick Startup](https://doc.nucleisys.com/nuclei_sdk/quickstart.html)。
 
-设置环境变量后，通过输入
+按照上述步骤设置环境变量后，通过输入
 
 ```
-make SOC=demosoc BOARD=nuclei_fpga_eval CORE=n307fd DOWNLOAD=ilm PROGRAM=application/baremetal/helloworld all
+# 确保当前在Nuclei-SDK根目录下
+cd application/baremetal/helloworld
+# 编译
+make SOC=demosoc BOARD=nuclei_fpga_eval CORE=n307fd DOWNLOAD=ilm all
 ```
 
 其中需要关注的是CORE为`n307fd`，`DOWNLOAD=ilm`。
 
 通过下面的qemu执行指令，可以看到正常的输出结果。
 
+> 现已经集成到Nuclei-SDK >= 0.3.7 的Build System中，针对上面的示例运行
+> `make SOC=demosoc BOARD=nuclei_fpga_eval CORE=n307fd DOWNLOAD=ilm run_qemu` 即可
+
 ```
-qemu-system-riscv32.exe -M nuclei_n,download=ilm -cpu nuclei-n307fd -kernel application/baremetal/helloworld/helloworld.elf -serial stdio -nodefaults -nographic
+qemu-system-riscv32.exe -M nuclei_n,download=ilm -cpu nuclei-n307fd -kernel helloworld.elf -serial stdio -nodefaults -nographic
 Nuclei SDK Build Time: Jun  2 2021, 16:51:43
 Download Mode: ILM
 CPU Frequency 3392641105 Hz
@@ -148,13 +154,19 @@ MISA: RV32IMACFDU
 设置完成环境变量后，输入
 
 ```
-make SOC=demosoc BOARD=nuclei_fpga_eval CORE=n307fd DOWNLOAD=ilm PROGRAM=application/baremetal/helloworld all
+# 确保当前在Nuclei-SDK根目录下
+cd application/baremetal/helloworld
+# 编译
+make SOC=demosoc BOARD=nuclei_fpga_eval CORE=n307fd DOWNLOAD=ilm all
 ```
 
 编译成功后，控制台输入
 
+> 现已经集成到Nuclei-SDK >= 0.3.7 的Build System中，针对上面的示例运行
+> `make SOC=demosoc BOARD=nuclei_fpga_eval CORE=n307fd DOWNLOAD=ilm run_qemu` 即可
+
 ```
-qemu-system-riscv32 -M nuclei_n,download=ilm -cpu nuclei-n307fd -kernel application/baremetal/helloworld/helloworld.elf -serial stdio -nodefaults -nographic
+qemu-system-riscv32 -M nuclei_n,download=ilm -cpu nuclei-n307fd -kernel helloworld.elf -serial stdio -nodefaults -nographic
 ```
 
 即可看到qemu执行程序的结果，其中`-kernel`表示执行的程序。
