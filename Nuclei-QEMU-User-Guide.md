@@ -196,6 +196,8 @@ MISA: RV32IMACFDU
 
 NUCLEI QEMU目前也能够正常支持运行Linux的程序。当前可以正常运行[Nuclei Linux SDK](https://github.com/Nuclei-Software/nuclei-linux-sdk)。
 
+> Nuclei Linux SDK 已经集成如何在QEMU上运行，请参见 https://github.com/Nuclei-Software/nuclei-linux-sdk#booting-linux-on-nuclei-qemu
+
 通过输入下面的命令进行编译
 
 ```
