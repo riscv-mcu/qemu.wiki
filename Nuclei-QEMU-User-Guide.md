@@ -78,7 +78,8 @@ NUCLEI QEMU支持nuclei不同类型的CORE，下面列出一些对应关系。
 
 **扩展指令：**
 
-> 对于core使能了p扩展，或者使能了v扩展的情况，需要在-cpu的选项中加上`ext=p|v`选项，具体实例：`qemu-system-riscv32.exe -M nuclei_n,download=ilm -cpu nuclei-n307fd,ext=pv -kernel application/baremetal/helloworld/helloworld.elf -serial stdio -nodefaults -nographic`。
+> 对于core使能了p扩展，或者使能了v扩展的情况，需要在-cpu的选项中加上`ext=p|v`选项，具体实例：`qemu-system-riscv32.exe -M nuclei_n,download=ilm -cpu nuclei-n307fd,ext=pv -kernel application/baremetal/helloworld/helloworld.elf -serial stdio -nodefaults -nographic`。程序若使能了b,k,p,v扩展，则运行qemu时也需要加上
+`ext=b|k|p|v`,进行扩展组合选择。
 
 **qemu选择执行的程序：**
 
